@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+    <h1>Цифровые решения нового поколения для вашего бизнеса</h1>
+    <p>Мы разрабатываем масштабируемые IT-системы, оптимизируем корпоративные процессы и создаем продукты, меняющие индустрию.</p>
+    <div class="hero-actions">
+        <a href="/about/" class="btn btn-primary">Узнать о компании</a>
+        <a href="/contacts/" class="btn btn-secondary">Связаться с нами</a>
+    </div>
+</section>
+
+<div class="page-header">
+    <h2 class="page-title">Ключевые направления деятельности</h2>
+    <p class="page-subtitle">Комплексный подход к решению бизнес-задач современными технологиями</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">Разработка</span>
+        <h3 class="card-title">Корпоративные платформы</h3>
+        <p class="card-text">Проектирование и внедрение высоконагруженных веб-сервисов, микросервисных архитектур и надежных внутренних систем автоматизации.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Облака</span>
+        <h3 class="card-title">Облачная инфраструктура</h3>
+        <p class="card-text">Миграция, мониторинг и поддержка отказоустойчивых облачных сред с гарантией непрерывной доступности 99.9%.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Безопасность</span>
+        <h3 class="card-title">Информационная безопасность</h3>
+        <p class="card-text">Аудит безопасности, защита данных пользователей и построение безопасных контуров в соответствии с мировыми стандартами.</p>
+    </div>
+</div>
+{% endblock %}

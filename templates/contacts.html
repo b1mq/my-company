@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Контактная информация</h1>
+    <p class="page-subtitle">Свяжитесь с нами удобным для вас способом или посетите наш главный офис</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">Офис</span>
+        <h2 class="card-title">Главный офис</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">г. Москва, Пресненская набережная, д. 12</p>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Башня «Федерация Восток», этаж 38</p>
+        <p class="card-text" style="color: var(--primary); font-weight: 600;">Пн — Пт: с 9:00 до 19:00</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Связь</span>
+        <h2 class="card-title">Телефон и почта</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Единый номер: <strong>+7 (495) 700-00-24</strong></p>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Для общих вопросов: <strong>info@technosfera.example</strong></p>
+        <p class="card-text">Пресс-служба: <strong>press@technosfera.example</strong></p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Поддержка</span>
+        <h2 class="card-title">Служба поддержки клиентов</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Круглосуточный мониторинг сервисов и техническая помощь для действующих корпоративных клиентов.</p>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Горячая линия: <strong>8 (800) 555-35-35</strong></p>
+        <p class="card-text">Дежурный инженер: <strong>support@technosfera.example</strong></p>
+    </div>
+</div>
+{% endblock %}
