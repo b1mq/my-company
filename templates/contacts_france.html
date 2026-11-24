@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты: Франция — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/contacts/">Контакты</a>
+    <span>/</span>
+    <span>Франция</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Представительство во Франции</h1>
+    <p class="page-subtitle">Региональный хаб по работе с партнерами в странах Западной Европы</p>
+</div>
+
+<div class="subnav">
+    <a href="/contacts/" class="subnav-link">Все офисы</a>
+    <a href="/contacts/france/" class="subnav-link active">Франция</a>
+    <a href="/contacts/ukraine/" class="subnav-link">Украина</a>
+    <a href="/contacts/austria/" class="subnav-link">Австрия</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">Офис</span>
+        <h2 class="card-title">Парижский филиал</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">15 Place Vendôme, 75001 Paris, France</p>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Деловой квартал La Défense, Tour Ariane</p>
+        <p class="card-text" style="color: var(--primary); font-weight: 600;">Пн — Пт: с 9:00 до 18:00 (CET)</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Связь</span>
+        <h2 class="card-title">Прямые контакты</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Телефон офиса: <strong>+33 (1) 40-50-60-70</strong></p>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Почта: <strong>france@technosfera.example</strong></p>
+        <p class="card-text">Поддержка в ЕС: <strong>eu-support@technosfera.example</strong></p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Руководитель</span>
+        <h2 class="card-title">Жан-Люк Дюбуа</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Директор европейского направления</p>
+        <p class="card-text">Отвечает за развитие партнерских соглашений, внедрение облачных решений и координацию проектов во Франции.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Новости: Технологии — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/news/">Новости</a>
+    <span>/</span>
+    <span>Технологии</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Технологические новости и релизы</h1>
+    <p class="page-subtitle">Обновления инженерных инструментов, архитектурные решения и статьи наших архитекторов</p>
+</div>
+
+<div class="subnav">
+    <a href="/news/" class="subnav-link">Все новости</a>
+    <a href="/news/tech/" class="subnav-link active">Технологии</a>
+    <a href="/news/events/" class="subnav-link">События</a>
+</div>
+
+<div class="grid">
+    <article class="card">
+        <span class="card-tag">Архитектура</span>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">20 ноября 2026</div>
+        <h2 class="card-title">Оптимизация производительности в распределенных микросервисах</h2>
+        <p class="card-text">Инженерная команда опубликовала разбор кейса сокращения сетевых задержек на сорок процентов при пиковых нагрузках.</p>
+    </article>
+
+    <article class="card">
+        <span class="card-tag">Платформа</span>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">10 ноября 2026</div>
+        <h2 class="card-title">Выпуск версии 3.0 корпоративной шины данных</h2>
+        <p class="card-text">Новая версия поддерживает автоматическое шардирование очередей сообщений и сквозное шифрование корпоративного трафика.</p>
+    </article>
+</div>
+{% endblock %}

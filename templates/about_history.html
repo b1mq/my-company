@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}История компании — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/about/">О компании</a>
+    <span>/</span>
+    <span>История</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">История развития компании</h1>
+    <p class="page-subtitle">Ключевые вехи становления ТехноСферы от стартапа до международного холдинга</p>
+</div>
+
+<div class="subnav">
+    <a href="/about/" class="subnav-link">Обзор</a>
+    <a href="/about/history/" class="subnav-link active">История компании</a>
+    <a href="/about/team/" class="subnav-link">Команда</a>
+    <a href="/about/mission/" class="subnav-link">Миссия и ценности</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">2015 — Основание</span>
+        <h2 class="card-title">Запуск первых веб-проектов</h2>
+        <p class="card-text">Команда из пяти разработчиков создала первый высоконагруженный портал для логистической отрасли, заложив основы собственной микросервисной платформы.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">2019 — Масштабирование</span>
+        <h2 class="card-title">Выход на международный уровень</h2>
+        <p class="card-text">Открытие первых зарубежных филиалов, запуск направления корпоративной информационной безопасности и облачных систем мониторинга.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">2023 — Инновации</span>
+        <h2 class="card-title">Внедрение искусственного интеллекта</h2>
+        <p class="card-text">Формирование собственной исследовательской лаборатории ML/AI, интеграция предиктивной аналитики в крупные корпоративные ERP-системы.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">2026 — Настоящее время</span>
+        <h2 class="card-title">Глобальное присутствие</h2>
+        <p class="card-text">Более пятисот реализованных проектов, представительства во Франции, Украине и Австрии, а также статус лидера в сегменте облачной автоматизации.</p>
+    </div>
+</div>
+{% endblock %}

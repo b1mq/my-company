@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Миссия и ценности — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/about/">О компании</a>
+    <span>/</span>
+    <span>Миссия и ценности</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Миссия и корпоративные принципы</h1>
+    <p class="page-subtitle">Фундаментальные ориентиры, определяющие наши решения и стратегию</p>
+</div>
+
+<div class="subnav">
+    <a href="/about/" class="subnav-link">Обзор</a>
+    <a href="/about/history/" class="subnav-link">История компании</a>
+    <a href="/about/team/" class="subnav-link">Команда</a>
+    <a href="/about/mission/" class="subnav-link active">Миссия и ценности</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">Ориентир</span>
+        <h2 class="card-title">Технологический суверенитет</h2>
+        <p class="card-text">Создание независимых, отказоустойчивых цифровых продуктов, обеспечивающих стабильное развитие бизнеса клиентов в любых условиях.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Ответственность</span>
+        <h2 class="card-title">Этичность и защита данных</h2>
+        <p class="card-text">Принцип приватности по умолчанию: мы никогда не передаем персональные данные третьим лицам и следуем лучшим мировым стандартам безопасности.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Социум</span>
+        <h2 class="card-title">Поддержка образования</h2>
+        <p class="card-text">Проведение открытых лекций, стажировок для студентов и менторская поддержка молодых специалистов в сфере информационных технологий.</p>
+    </div>
+</div>
+{% endblock %}

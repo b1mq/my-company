@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Новости: События — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/news/">Новости</a>
+    <span>/</span>
+    <span>События</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Мероприятия и события</h1>
+    <p class="page-subtitle">Конференции, хакатоны, митапы и выступления экспертов нашей компании</p>
+</div>
+
+<div class="subnav">
+    <a href="/news/" class="subnav-link">Все новости</a>
+    <a href="/news/tech/" class="subnav-link">Технологии</a>
+    <a href="/news/events/" class="subnav-link active">События</a>
+</div>
+
+<div class="grid">
+    <article class="card">
+        <span class="card-tag">Конференция</span>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">28 ноября 2026</div>
+        <h2 class="card-title">Выступление на международном саммите Cloud & Security</h2>
+        <p class="card-text">Наш технический директор представит доклад о практических методах защиты критической облачной инфраструктуры от целевых атак.</p>
+    </article>
+
+    <article class="card">
+        <span class="card-tag">Хакатон</span>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">15 ноября 2026</div>
+        <h2 class="card-title">Итоги ежегодного внутреннего хакатона решений</h2>
+        <p class="card-text">В финале приняли участие двадцать команд. Победивший прототип сервиса умной маршрутизации уже передан в промышленную разработку.</p>
+    </article>
+</div>
+{% endblock %}

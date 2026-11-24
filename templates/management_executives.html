@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Топ-менеджмент — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/management/">Руководство</a>
+    <span>/</span>
+    <span>Топ-менеджмент</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Исполнительное руководство</h1>
+    <p class="page-subtitle">Операционное управление ключевыми направлениями бизнеса и продуктовыми линейками</p>
+</div>
+
+<div class="subnav">
+    <a href="/management/" class="subnav-link">Все руководство</a>
+    <a href="/management/board/" class="subnav-link">Совет директоров</a>
+    <a href="/management/executives/" class="subnav-link active">Топ-менеджмент</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">CEO</span>
+        <h2 class="card-title">Александр Воронов</h2>
+        <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem;">Генеральный директор</div>
+        <p class="card-text">Оперативное руководство деятельностью группы компаний, координация работы ключевых департаментов.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">CTO</span>
+        <h2 class="card-title">Елена Соколова</h2>
+        <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem;">Технический директор</div>
+        <p class="card-text">Формирование технологического стека, руководство инженерами и запуск инновационных продуктов.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">COO</span>
+        <h2 class="card-title">Дмитрий Кузнецов</h2>
+        <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem;">Операционный директор</div>
+        <p class="card-text">Координация проектов, оптимизация рабочих регламентов и обеспечение бесперебойной работы филиалов.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">CFO</span>
+        <h2 class="card-title">Марина Белова</h2>
+        <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem;">Финансовый директор</div>
+        <p class="card-text">Управление бюджетом, финансовая аналитика, налоговое планирование и контроль финансовой стабильности.</p>
+    </div>
+</div>
+{% endblock %}

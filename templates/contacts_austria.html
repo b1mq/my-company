@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты: Австрия — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/contacts/">Контакты</a>
+    <span>/</span>
+    <span>Австрия</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Представительство в Австрии</h1>
+    <p class="page-subtitle">Центральноевропейский офис по консалтингу и финансовым технологиям</p>
+</div>
+
+<div class="subnav">
+    <a href="/contacts/" class="subnav-link">Все офисы</a>
+    <a href="/contacts/france/" class="subnav-link">Франция</a>
+    <a href="/contacts/ukraine/" class="subnav-link">Украина</a>
+    <a href="/contacts/austria/" class="subnav-link active">Австрия</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">Офис</span>
+        <h2 class="card-title">Венский офис</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Kärntner Ring 5-7, 1010 Wien, Österreich</p>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Комплекс Palais Corso, 4 этаж</p>
+        <p class="card-text" style="color: var(--primary); font-weight: 600;">Пн — Пт: с 9:00 до 18:00 (CET)</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Связь</span>
+        <h2 class="card-title">Прямые контакты</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Телефон офиса: <strong>+43 (1) 512-34-56</strong></p>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Почта: <strong>austria@technosfera.example</strong></p>
+        <p class="card-text">Финтех-департамент: <strong>fintech-wien@technosfera.example</strong></p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Руководитель</span>
+        <h2 class="card-title">Стефан Майер</h2>
+        <p class="card-text" style="margin-bottom: 0.5rem;">Управляющий директор филиала в Австрии</p>
+        <p class="card-text">Специализируется на финансовом комплаенсе, интеграции банковских API и корпоративном обслуживании в регионе DACH.</p>
+    </div>
+</div>
+{% endblock %}

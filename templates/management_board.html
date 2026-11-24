@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Совет директоров — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/management/">Руководство</a>
+    <span>/</span>
+    <span>Совет директоров</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Совет директоров</h1>
+    <p class="page-subtitle">Коллегиальный орган управления, определяющий долгосрочное видение и стратегию холдинга</p>
+</div>
+
+<div class="subnav">
+    <a href="/management/" class="subnav-link">Все руководство</a>
+    <a href="/management/board/" class="subnav-link active">Совет директоров</a>
+    <a href="/management/executives/" class="subnav-link">Топ-менеджмент</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">Стратегия</span>
+        <h2 class="card-title">Виктор Морозов</h2>
+        <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem;">Председатель совета директоров</div>
+        <p class="card-text">Эксперт венчурного рынка, курирующий вопросы привлечения стратегических инвесторов и выхода на новые географические рынки.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Контроль</span>
+        <h2 class="card-title">Анна Романова</h2>
+        <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.75rem;">Независимый директор, комитет по аудиту</div>
+        <p class="card-text">Специалист международного права с двадцатилетним стажем, возглавляет комитет по корпоративному управлению и рискам.</p>
+    </div>
+</div>
+{% endblock %}
