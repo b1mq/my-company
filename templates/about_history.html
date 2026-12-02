@@ -1,6 +1,11 @@
 {% extends 'base.html' %}
+{% load company_filters %}
 
-{% block title %}История компании — Компания ТехноСфера{% endblock %}
+{% block title %}История компании — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{{ block.super }}
+{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -13,7 +18,7 @@
 
 <div class="page-header">
     <h1 class="page-title">История развития компании</h1>
-    <p class="page-subtitle">Ключевые этапы становления «ТехноСферы» с 2015 года по сегодняшний день</p>
+    <p class="page-subtitle">Ключевые этапы становления «{{ site_meta.brand_name }}» с {{ history_summary.start_year }} года ({{ history_summary.years_active|ru_years }} опыта)</p>
 </div>
 
 <div class="subnav">
@@ -25,28 +30,12 @@
 </div>
 
 <div class="grid-2">
+    {% for milestone in milestones %}
     <div class="card">
-        <span class="card-tag">2015 — Основание</span>
-        <h2 class="card-title">Запуск первых веб-платформ</h2>
-        <p class="card-text">Пять инженеров-единомышленников открыли первую лабораторию разработки. Первый крупный контракт был выполнен для логистической сети, сократив время обработки заявок в три раза.</p>
+        <span class="card-tag">{{ milestone.year }} — {{ milestone.tag }}</span>
+        <h2 class="card-title">{{ milestone.title }}</h2>
+        <p class="card-text">{{ milestone.description }}</p>
     </div>
-
-    <div class="card">
-        <span class="card-tag">2018 — Расширение</span>
-        <h2 class="card-title">Открытие центра разработки в Киеве</h2>
-        <p class="card-text">Штат компании вырос до 80 специалистов. Был открыт крупный инженерный хаб и запущено направление нагрузочного тестирования и DevOps-автоматизации.</p>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">2021 — Международный рынок</span>
-        <h2 class="card-title">Выход в Западную и Центральную Европу</h2>
-        <p class="card-text">Начали работу представительства в Париже и Вене. «ТехноСфера» получила международный сертификат информационной безопасности ISO/IEC 27001.</p>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">2024 — Инновации</span>
-        <h2 class="card-title">Лаборатория ИИ и офис в Берлине</h2>
-        <p class="card-text">Создано подразделение прикладного искусственного интеллекта для промышленной аналитики и открыт инжиниринговый центр в Германии.</p>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

@@ -1,31 +1,21 @@
 # Проект «Моя компания» — ТехноСфера (Django)
 
-Многораздельное веб-приложение на Django с отдельным приложением услуг, подразделами, статическими ресурсами (CSS и SVG-иллюстрации), умными переадресациями и кастомной страницей 404.
+Веб-приложение на Django с двумя приложениями (`core`, `services`), сложными контекстными словарями с коллекциями пользовательских классов, кастомными шаблонными фильтрами, наследованием блоков от `base.html`, моделями БД и миграциями.
 
-## Приложения в проекте
+## Основные компоненты
 
-- `core` — основной модуль компании (Главная, О компании, Новости, Руководство, Контакты, 404 и редиректы).
-- `services` — отдельный Django-модуль услуг и технологических решений (`/services/`).
-
-## Разделы и подразделы (6 разделов, 18 подразделов)
-
-1. **Главная** (`/`)
-2. **О компании** (`/about/`): `/about/history/`, `/about/team/`, `/about/mission/`, `/about/partners/`
-3. **Услуги и решения** (`/services/`): `/services/cloud/`, `/services/development/`, `/services/security/`, `/services/ai/`
-4. **Новости** (`/news/`): `/news/tech/`, `/news/events/`, `/news/releases/`
-5. **Руководство** (`/management/`): `/management/board/`, `/management/executives/`, `/management/advisors/`
-6. **Контакты** (`/contacts/`): `/contacts/france/`, `/contacts/ukraine/`, `/contacts/austria/`, `/contacts/germany/`
-
-## Обработка неверных адресов и редиректы
-
-- Альтернативные пути (`/home/`, `/company/`, `/team/`, `/products/`, `/contact/`, `/contact/<country>/`) перенаправляются (`302`) на актуальные разделы.
-- Неизвестные подпути внутри существующих разделов перенаправляются на базовую страницу своего раздела.
-- Несуществующие корневые разделы отдают кастомную страницу **404** (`templates/404.html`).
+- `core/entities.py` — пользовательские классы (`Office`, `NewsArticle`, `Person`, `Department`, `Milestone`, `CompanyValue`, `PartnerCompany`, `ServicePackage`) и коллекции объектов.
+- `core/context_processors.py` — глобальный контекст компании для `base.html` и дочерних страниц.
+- `core/templatetags/company_filters.py` — кастомные фильтры (`format_euro`, `ru_years`, `phone_href`, `read_time`).
+- `templates/base.html` — родительский шаблон с наследуемым блоком `company_banner` (`{{ block.super }}` в дочерних шаблонах).
+- `services/models.py` — 5 моделей сущностей для финального проекта (`Department`, `OfficeLocation`, `ServiceSolution`, `NewsPost`, `ClientInquiry`), по 6 полей в каждой.
+- `services/migrations/0001_initial.py` — начальная миграция (применена, таблицы БД пусты).
 
 ## Запуск
 
 ```bash
 pip install -r requirements.txt
+python manage.py migrate
 python manage.py runserver
 ```
 

@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
+{% load company_filters %}
 
-{% block title %}Топ-менеджмент — Компания ТехноСфера{% endblock %}
+{% block title %}Топ-менеджмент — {{ site_meta.brand_name }}{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -12,7 +13,7 @@
 </div>
 
 <div class="page-header">
-    <h1 class="page-title">Исполнительное руководство</h1>
+    <h1 class="page-title">Исполнительное руководство ({{ members|length }})</h1>
     <p class="page-subtitle">Операционное управление ключевыми направлениями, продуктами и международными офисами</p>
 </div>
 
@@ -24,32 +25,14 @@
 </div>
 
 <div class="grid-2">
+    {% for person in members %}
     <div class="card">
-        <span class="card-tag">CEO</span>
-        <h2 class="card-title">Александр Воронов</h2>
-        <div class="card-role">Генеральный директор</div>
-        <p class="card-text">Оперативное руководство всей группой компаний, утверждение ключевых клиентских контрактов и стратегических инициатив.</p>
+        <span class="card-tag">{{ person.badge }}</span>
+        <h2 class="card-title">{{ person.full_name }}</h2>
+        <div class="card-role">{{ person.role }}</div>
+        <div class="card-meta">Опыт: {{ person.experience_years|ru_years }} · {{ person.email }}</div>
+        <p class="card-text">{{ person.bio }}</p>
     </div>
-
-    <div class="card">
-        <span class="card-tag">CTO</span>
-        <h2 class="card-title">Елена Соколова</h2>
-        <div class="card-role">Технический директор</div>
-        <p class="card-text">Формирование технологической платформы, управление департаментами разработки и запуск новых направлений ИИ.</p>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">COO</span>
-        <h2 class="card-title">Дмитрий Кузнецов</h2>
-        <div class="card-role">Операционный директор</div>
-        <p class="card-text">Координация филиалов, оптимизация производственных процессов и контроль соблюдения SLA перед клиентами.</p>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">CFO</span>
-        <h2 class="card-title">Марина Белова</h2>
-        <div class="card-role">Финансовый директор</div>
-        <p class="card-text">Бюджетное планирование, международная отчетность по стандартам МСФО и управление инвестиционным портфелем.</p>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

@@ -1,9 +1,9 @@
-{% load static %}<!DOCTYPE html>
+{% load static company_filters %}<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}ТехноСфера — Инновационные IT-решения{% endblock %}</title>
+    <title>{% block title %}{{ site_meta.brand_name }} — {{ site_meta.tagline }}{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="{% static 'images/logo.svg' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
@@ -11,8 +11,8 @@
     <header>
         <div class="header-container">
             <a href="/" class="brand">
-                <img src="{% static 'images/logo.svg' %}" alt="Логотип ТехноСфера" class="brand-logo">
-                <span>ТехноСфера</span>
+                <img src="{% static 'images/logo.svg' %}" alt="Логотип {{ site_meta.brand_name }}" class="brand-logo">
+                <span>{{ site_meta.brand_name }}</span>
             </a>
             <nav>
                 <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Главная</a>
@@ -26,6 +26,18 @@
     </header>
 
     <main>
+        {% block company_banner %}
+        <div class="parent-trust-strip">
+            <div>
+                <strong>{{ site_meta.brand_name|upper }}</strong> · Основана в {{ site_meta.founded_year }} году · Гарантия SLA {{ site_meta.sla_guarantee }}
+            </div>
+            <div>
+                <span>{{ global_offices|length }} представительства в Европе</span> ·
+                <a href="{{ site_meta.hotline|phone_href }}" style="color: var(--primary); font-weight: 600; text-decoration: none;">{{ site_meta.hotline }}</a>
+            </div>
+        </div>
+        {% endblock %}
+
         {% block content %}{% endblock %}
     </main>
 
@@ -33,10 +45,10 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-brand">
-                    <img src="{% static 'images/logo.svg' %}" alt="ТехноСфера" style="width: 28px; height: 28px; border-radius: 6px;">
-                    <span>ТехноСфера</span>
+                    <img src="{% static 'images/logo.svg' %}" alt="{{ site_meta.brand_name }}" style="width: 28px; height: 28px; border-radius: 6px;">
+                    <span>{{ site_meta.brand_name }}</span>
                 </div>
-                <p class="footer-desc">Международный технологический холдинг: разработка корпоративных платформ, облачная инфраструктура, кибербезопасность и системы искусственного интеллекта.</p>
+                <p class="footer-desc">Международный технологический холдинг: разработка корпоративных платформ, облачная инфраструктура, кибербезопасность и системы ИИ.</p>
             </div>
             <div>
                 <div class="footer-heading">Разделы сайта</div>
@@ -49,28 +61,26 @@
                 </ul>
             </div>
             <div>
-                <div class="footer-heading">Услуги</div>
+                <div class="footer-heading">Услуги ({{ global_services|length }})</div>
                 <ul class="footer-links">
-                    <li><a href="/services/cloud/" class="footer-link">Облачная инфраструктура</a></li>
-                    <li><a href="/services/development/" class="footer-link">Заказная разработка</a></li>
-                    <li><a href="/services/security/" class="footer-link">Кибербезопасность</a></li>
-                    <li><a href="/services/ai/" class="footer-link">ИИ и аналитика</a></li>
+                    {% for srv in global_services %}
+                    <li><a href="{{ srv.url }}" class="footer-link">{{ srv.name }}</a></li>
+                    {% endfor %}
                 </ul>
             </div>
             <div>
-                <div class="footer-heading">Представительства</div>
+                <div class="footer-heading">Представительства ({{ global_offices|length }})</div>
                 <ul class="footer-links">
                     <li><a href="/contacts/" class="footer-link">Все офисы</a></li>
-                    <li><a href="/contacts/france/" class="footer-link">Франция (Париж)</a></li>
-                    <li><a href="/contacts/ukraine/" class="footer-link">Украина (Киев)</a></li>
-                    <li><a href="/contacts/austria/" class="footer-link">Австрия (Вена)</a></li>
-                    <li><a href="/contacts/germany/" class="footer-link">Германия (Берлин)</a></li>
+                    {% for off in global_offices %}
+                    <li><a href="{{ off.url }}" class="footer-link">{{ off.name }} ({{ off.city }})</a></li>
+                    {% endfor %}
                 </ul>
             </div>
         </div>
         <div class="copyright">
-            <span>© 2026 Компания «ТехноСфера». Все права защищены.</span>
-            <span>info@technosfera.example · +7 (495) 700-00-24</span>
+            <span>© {{ site_meta.current_year }} Компания «{{ site_meta.brand_name }}». Все права защищены.</span>
+            <span>{{ site_meta.email }} · {{ site_meta.hotline }}</span>
         </div>
     </footer>
 </body>

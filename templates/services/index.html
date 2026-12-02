@@ -1,69 +1,46 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static company_filters %}
 
-{% block title %}Услуги и решения — Компания ТехноСфера{% endblock %}
+{% block title %}Услуги и решения — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{{ block.super }}
+{% endblock %}
 
 {% block content %}
+{% with total_services=services_list|length %}
 <div class="page-header">
-    <h1 class="page-title">Услуги и технологические решения</h1>
-    <p class="page-subtitle">Комплексные IT-услуги для цифровизации, масштабирования и защиты корпоративного бизнеса</p>
+    <h1 class="page-title">Услуги и технологические решения ({{ total_services }})</h1>
+    <p class="page-subtitle">Комплексные IT-услуги для цифровизации бизнеса · Бюджет от {{ catalog_meta.min_price|format_euro }} · Стандарт SLA {{ catalog_meta.sla_standard }}</p>
 </div>
+{% endwith %}
 
 <div class="subnav">
     <a href="/services/" class="subnav-link active">Все услуги</a>
-    <a href="/services/cloud/" class="subnav-link">Облака</a>
-    <a href="/services/development/" class="subnav-link">Разработка</a>
-    <a href="/services/security/" class="subnav-link">Безопасность</a>
-    <a href="/services/ai/" class="subnav-link">ИИ и аналитика</a>
+    {% for srv in services_list %}
+    <a href="{{ srv.url }}" class="subnav-link">{{ srv.short_tag }}</a>
+    {% endfor %}
 </div>
 
 <div class="grid-2">
+    {% for srv in services_list %}
     <div class="card">
         <div class="card-media">
-            <img src="{% static 'images/service-cloud.svg' %}" alt="Облачная инфраструктура">
+            <img src="{% static srv.image %}" alt="{{ srv.title }}">
         </div>
-        <span class="card-tag">Cloud & DevOps</span>
-        <h2 class="card-title">Облачная инфраструктура</h2>
-        <p class="card-text">Проектирование и круглосуточное администрирование отказоустойчивых облачных кластеров в Европе с гарантией доступности 99.98%.</p>
+        <div>
+            <span class="card-tag">{{ srv.tag|upper }}</span>
+            {% if srv.is_popular %}
+            <span class="badge-pill">Популярное</span>
+            {% endif %}
+        </div>
+        <h2 class="card-title">{{ srv.title }}</h2>
+        <p class="card-text">{{ srv.summary }}</p>
+        <div class="card-meta">Стоимость: <strong>{{ srv.price_from|format_euro }}</strong> · SLA {{ srv.sla }}</div>
         <div class="card-footer">
-            <a href="/services/cloud/" class="btn btn-primary btn-sm">Перейти в раздел</a>
+            <a href="{{ srv.url }}" class="btn btn-primary btn-sm">Перейти в раздел</a>
         </div>
     </div>
-
-    <div class="card">
-        <div class="card-media">
-            <img src="{% static 'images/service-dev.svg' %}" alt="Заказная разработка">
-        </div>
-        <span class="card-tag">Custom Software</span>
-        <h2 class="card-title">Заказная разработка</h2>
-        <p class="card-text">Создание веб-платформ, личных кабинетов, микросервисов и корпоративных порталов под индивидуальные требования заказчика.</p>
-        <div class="card-footer">
-            <a href="/services/development/" class="btn btn-primary btn-sm">Перейти в раздел</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="card-media">
-            <img src="{% static 'images/service-security.svg' %}" alt="Кибербезопасность">
-        </div>
-        <span class="card-tag">Cybersecurity</span>
-        <h2 class="card-title">Информационная безопасность</h2>
-        <p class="card-text">Комплексный аудит кода и инфраструктуры, тестирование на проникновение, защита от DDoS и соответствие стандарту ISO 27001.</p>
-        <div class="card-footer">
-            <a href="/services/security/" class="btn btn-primary btn-sm">Перейти в раздел</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="card-media">
-            <img src="{% static 'images/service-ai.svg' %}" alt="ИИ и аналитика данных">
-        </div>
-        <span class="card-tag">AI & Big Data</span>
-        <h2 class="card-title">Искусственный интеллект и аналитика</h2>
-        <p class="card-text">Разработка предиктивных моделей, систем компьютерного зрения и корпоративных хранилищ данных для точных бизнес-решений.</p>
-        <div class="card-footer">
-            <a href="/services/ai/" class="btn btn-primary btn-sm">Перейти в раздел</a>
-        </div>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

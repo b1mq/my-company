@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
+{% load company_filters %}
 
-{% block title %}Экспертный совет — Компания ТехноСфера{% endblock %}
+{% block title %}Экспертный совет — {{ site_meta.brand_name }}{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -12,7 +13,7 @@
 </div>
 
 <div class="page-header">
-    <h1 class="page-title">Научный и экспертный совет</h1>
+    <h1 class="page-title">Научный и экспертный совет ({{ members|length }})</h1>
     <p class="page-subtitle">Ведущие ученые и независимые архитекторы, консультирующие компанию по перспективным технологиям</p>
 </div>
 
@@ -24,37 +25,18 @@
 </div>
 
 <div class="grid">
+    {% for person in members %}
     <div class="card">
         <div class="avatar-header">
-            <div class="avatar-circle">КВ</div>
+            <div class="avatar-circle">{{ person.initials }}</div>
             <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Проф. Клаус Вебер</h2>
-                <div class="card-role" style="margin-bottom: 0;">Советник по криптографии</div>
+                <h2 class="card-title" style="margin-bottom: 0.15rem;">{{ person.full_name }}</h2>
+                <div class="card-role" style="margin-bottom: 0;">{{ person.role }}</div>
             </div>
         </div>
-        <p class="card-text">Консультирует лабораторию безопасности по внедрению постквантовых алгоритмов шифрования и защите распределенных реестров.</p>
+        <div class="card-meta">Направление: {{ person.badge }} · Опыт: {{ person.experience_years|ru_years }}</div>
+        <p class="card-text">{{ person.bio }}</p>
     </div>
-
-    <div class="card">
-        <div class="avatar-header">
-            <div class="avatar-circle">ИК</div>
-            <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Игорь Коваленко</h2>
-                <div class="card-role" style="margin-bottom: 0;">Советник по распределенным базам</div>
-            </div>
-        </div>
-        <p class="card-text">Автор трудов по консенсусным алгоритмам, помогает оптимизировать географически распределенные хранилища высокой доступности.</p>
-    </div>
-
-    <div class="card">
-        <div class="avatar-header">
-            <div class="avatar-circle">СД</div>
-            <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Софи Дюран</h2>
-                <div class="card-role" style="margin-bottom: 0;">Советник по этике ИИ</div>
-            </div>
-        </div>
-        <p class="card-text">Курирует соответствие интеллектуальных модулей «ТехноСферы» европейскому регламенту AI Act и стандартам прозрачности моделей.</p>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

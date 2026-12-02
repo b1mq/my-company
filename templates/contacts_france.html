@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static company_filters %}
 
-{% block title %}Контакты: Франция — Компания ТехноСфера{% endblock %}
+{% block title %}Контакты: {{ office.country }} — {{ site_meta.brand_name }}{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -9,49 +9,48 @@
     <span>/</span>
     <a href="/contacts/">Контакты</a>
     <span>/</span>
-    <span>Франция</span>
+    <span>{{ office.country }}</span>
 </div>
 
 <div class="page-header">
-    <h1 class="page-title">Представительство во Франции</h1>
-    <p class="page-subtitle">Региональный хаб по работе с партнерами в странах Западной Европы</p>
+    <h1 class="page-title">Представительство: {{ office.country }}</h1>
+    <p class="page-subtitle">{{ office.title }} · Штат офиса: {{ office.employees }} специалистов</p>
 </div>
 
 <div class="subnav">
     <a href="/contacts/" class="subnav-link">Все офисы</a>
-    <a href="/contacts/france/" class="subnav-link active">Франция</a>
-    <a href="/contacts/ukraine/" class="subnav-link">Украина</a>
-    <a href="/contacts/austria/" class="subnav-link">Австрия</a>
-    <a href="/contacts/germany/" class="subnav-link">Германия</a>
+    {% for item in offices %}
+    <a href="{{ item.url }}" class="subnav-link {% if item.slug == active_tab %}active{% endif %}">{{ item.country }}</a>
+    {% endfor %}
 </div>
 
 <div class="card" style="margin-bottom: 2rem;">
     <div class="card-media">
-        <img src="{% static 'images/office-paris.svg' %}" alt="Парижский офис ТехноСфера" style="height: 260px;">
+        <img src="{% static office.image %}" alt="Офис {{ office.city }}" style="height: 260px;">
     </div>
-    <h2 class="card-title">Парижский филиал «ТехноСферы»</h2>
-    <p class="card-text">Офис объединяет менеджеров ключевых клиентов, архитекторов облачных миграций и юристов по европейским стандартам обработки данных (GDPR).</p>
+    <h2 class="card-title">{{ office.title }}</h2>
+    <p class="card-text">{{ office.manager_bio }}</p>
 </div>
 
 <div class="grid">
     <div class="card">
         <span class="card-tag">Адрес</span>
-        <h3 class="card-title">Расположение</h3>
-        <p class="card-text">15 Place Vendôme, 75001 Paris, France<br>Деловой квартал La Défense, Tour Ariane</p>
-        <p class="card-role">Пн — Пт: с 9:00 до 18:00 (CET)</p>
+        <h3 class="card-title">Расположение ({{ office.city }})</h3>
+        <p class="card-text">{{ office.address }}<br>{{ office.district }}</p>
+        <p class="card-role">{{ office.schedule }}</p>
     </div>
 
     <div class="card">
         <span class="card-tag">Связь</span>
         <h3 class="card-title">Прямые контакты</h3>
-        <p class="card-text">Телефон: <strong>+33 (1) 40-50-60-70</strong><br>Почта: <strong>france@technosfera.example</strong><br>ЕС-поддержка: <strong>eu-support@technosfera.example</strong></p>
+        <p class="card-text">Телефон: <a href="{{ office.phone|phone_href }}" style="color: var(--primary); font-weight: 700; text-decoration: none;">{{ office.phone }}</a><br>Почта: <strong>{{ office.email }}</strong><br>Отдел: <strong>{{ office.support_email }}</strong></p>
     </div>
 
     <div class="card">
         <span class="card-tag">Руководитель</span>
-        <h3 class="card-title">Жан-Люк Дюбуа</h3>
-        <p class="card-role">Директор европейского направления</p>
-        <p class="card-text">Курирует развитие партнерских соглашений и внедрение мультиоблачных решений во Франции и странах Бенилюкса.</p>
+        <h3 class="card-title">{{ office.manager_name }}</h3>
+        <p class="card-role">{{ office.manager_role }}</p>
+        <p class="card-text">{{ office.manager_bio }}</p>
     </div>
 </div>
 {% endblock %}

@@ -1,6 +1,10 @@
 {% extends 'base.html' %}
 
-{% block title %}Миссия и ценности — Компания ТехноСфера{% endblock %}
+{% block title %}Миссия и ценности — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{{ block.super }}
+{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -13,7 +17,7 @@
 
 <div class="page-header">
     <h1 class="page-title">Миссия и корпоративные принципы</h1>
-    <p class="page-subtitle">Фундаментальные ориентиры, определяющие наши инженерные и деловые решения</p>
+    <p class="page-subtitle">Фундаментальные ориентиры ({{ values|length }} ключевых принципа), определяющие наши решения</p>
 </div>
 
 <div class="subnav">
@@ -25,22 +29,12 @@
 </div>
 
 <div class="grid">
+    {% for val in values %}
     <div class="card">
-        <span class="card-tag">Ориентир</span>
-        <h2 class="card-title">Технологическая независимость</h2>
-        <p class="card-text">Мы строим системы, свободные от привязки к единственному поставщику. Архитектура наших клиентов остается гибкой и переносимой между облаками.</p>
+        <span class="card-tag">{{ val.tag|upper }}</span>
+        <h2 class="card-title">{{ val.title }}</h2>
+        <p class="card-text">{{ val.description }}</p>
     </div>
-
-    <div class="card">
-        <span class="card-tag">Ответственность</span>
-        <h2 class="card-title">Приватность по умолчанию</h2>
-        <p class="card-text">Защита данных закладывается на этапе проектирования базы архитектуры, а не добавляется после запуска. Все процессы прозрачны для аудита.</p>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">Социум</span>
-        <h2 class="card-title">Инвестиции в образование</h2>
-        <p class="card-text">Ежегодно мы проводим открытые инженерные школы, поддерживаем университетские хакатоны и развиваем программы стажировок для студентов.</p>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

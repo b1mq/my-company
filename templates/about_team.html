@@ -1,6 +1,10 @@
 {% extends 'base.html' %}
 
-{% block title %}Команда — Компания ТехноСфера{% endblock %}
+{% block title %}Команда — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{{ block.super }}
+{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -11,10 +15,12 @@
     <span>Команда</span>
 </div>
 
+{% with dept_count=departments|length %}
 <div class="page-header">
-    <h1 class="page-title">Наша команда и структура отделов</h1>
-    <p class="page-subtitle">Более 350 сертифицированных инженеров, архитекторов, дизайнеров и исследователей данных</p>
+    <h1 class="page-title">Наша команда и структура ({{ dept_count }} департамента)</h1>
+    <p class="page-subtitle">Более {{ team_stats.total_engineers }} сертифицированных инженеров в {{ team_stats.offices_count }} международных офисах</p>
 </div>
+{% endwith %}
 
 <div class="subnav">
     <a href="/about/" class="subnav-link">Обзор</a>
@@ -25,48 +31,19 @@
 </div>
 
 <div class="grid-2">
+    {% for dept in departments %}
     <div class="card">
-        <span class="card-tag">Инженерия · 140+ человек</span>
-        <h2 class="card-title">Департамент бэкенд-разработки</h2>
-        <p class="card-text">Проектируем отказоустойчивые микросервисы, высоконагруженные шины данных и корпоративные порталы на Python, Go и современных фреймворках.</p>
+        <span class="card-tag">{{ dept.tag }} · {{ dept.staff_count }}+ человек</span>
+        <h2 class="card-title">{{ dept.title }}</h2>
+        <p class="card-text">{{ dept.description }}</p>
+        {% if dept.highlights %}
         <ul class="feature-list">
-            <li>Проектирование распределенных систем</li>
-            <li>Интеграция с платежными и ERP-контурами</li>
-            <li>Оптимизация отклика API до единиц миллисекунд</li>
+            {% for point in dept.highlights %}
+            <li>{{ point }}</li>
+            {% endfor %}
         </ul>
+        {% endif %}
     </div>
-
-    <div class="card">
-        <span class="card-tag">Интерфейсы · 65+ человек</span>
-        <h2 class="card-title">Команда UI/UX и фронтенда</h2>
-        <p class="card-text">Создаем доступные, адаптивные и интуитивно понятные пользовательские интерфейсы с опорой на исследования пользовательских сценариев.</p>
-        <ul class="feature-list">
-            <li>Прототипирование и дизайн-системы</li>
-            <li>Высокая производительность клиентской части</li>
-            <li>Соблюдение стандартов доступности WCAG</li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">Безопасность · 45+ человек</span>
-        <h2 class="card-title">Центр кибербезопасности (SOC)</h2>
-        <p class="card-text">Круглосуточный мониторинг периметров клиентов, поиск уязвимостей и обеспечение соответствия европейским регламентам защиты данных.</p>
-        <ul class="feature-list">
-            <li>Регулярные тесты на проникновение</li>
-            <li>Аудит архитектуры безопасности</li>
-            <li>Мгновенное реагирование на инциденты</li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">Качество · 55+ человек</span>
-        <h2 class="card-title">Лаборатория качества (QA & SRE)</h2>
-        <p class="card-text">Гарантируем стабильность релизов за счет многоуровневого автоматического тестирования и инженерных практик надежности.</p>
-        <ul class="feature-list">
-            <li>Автоматизация сквозных проверок</li>
-            <li>Нагрузочное и стресс-тестирование</li>
-            <li>Непрерывная доставка обновлений без простоев</li>
-        </ul>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

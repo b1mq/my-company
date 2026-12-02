@@ -1,12 +1,19 @@
 {% extends 'base.html' %}
+{% load company_filters %}
 
-{% block title %}Руководство — Компания ТехноСфера{% endblock %}
+{% block title %}Руководство — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{{ block.super }}
+{% endblock %}
 
 {% block content %}
+{% with exec_count=members|length %}
 <div class="page-header">
     <h1 class="page-title">Руководство компании</h1>
-    <p class="page-subtitle">Команда лидеров, определяющая стратегию роста, технологический вектор и корпоративные стандарты</p>
+    <p class="page-subtitle">Команда из {{ management_stats.total_leaders }} лидеров (средний стаж — {{ management_stats.avg_experience|ru_years }}). Ключевые руководители ({{ exec_count }}):</p>
 </div>
+{% endwith %}
 
 <div class="subnav">
     <a href="/management/" class="subnav-link active">Все руководство</a>
@@ -16,48 +23,18 @@
 </div>
 
 <div class="grid-2">
+    {% for person in members %}
     <div class="card">
         <div class="avatar-header">
-            <div class="avatar-circle">АВ</div>
+            <div class="avatar-circle">{{ person.initials }}</div>
             <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Александр Воронов</h2>
-                <div class="card-role" style="margin-bottom: 0;">Генеральный директор (CEO)</div>
+                <h2 class="card-title" style="margin-bottom: 0.15rem;">{{ person.full_name }}</h2>
+                <div class="card-role" style="margin-bottom: 0;">{{ person.role }}</div>
             </div>
         </div>
-        <p class="card-text">Более пятнадцати лет опыта управления международными IT-проектами, стратегического планирования и вывода технологических продуктов на глобальные рынки.</p>
+        <div class="card-meta">Опыт в отрасли: <strong>{{ person.experience_years|ru_years }}</strong> · {{ person.email }}</div>
+        <p class="card-text">{{ person.bio }}</p>
     </div>
-
-    <div class="card">
-        <div class="avatar-header">
-            <div class="avatar-circle">ЕС</div>
-            <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Елена Соколова</h2>
-                <div class="card-role" style="margin-bottom: 0;">Технический директор (CTO)</div>
-            </div>
-        </div>
-        <p class="card-text">Курирует инженерную архитектуру всех платформ компании, лабораторию искусственного интеллекта и стандарты DevSecOps.</p>
-    </div>
-
-    <div class="card">
-        <div class="avatar-header">
-            <div class="avatar-circle">ДК</div>
-            <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Дмитрий Кузнецов</h2>
-                <div class="card-role" style="margin-bottom: 0;">Операционный директор (COO)</div>
-            </div>
-        </div>
-        <p class="card-text">Обеспечивает слаженную работу филиалов во Франции, Украине, Австрии и Германии, отвечая за качество исполнения контрактов.</p>
-    </div>
-
-    <div class="card">
-        <div class="avatar-header">
-            <div class="avatar-circle">МБ</div>
-            <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Марина Белова</h2>
-                <div class="card-role" style="margin-bottom: 0;">Финансовый директор (CFO)</div>
-            </div>
-        </div>
-        <p class="card-text">Управляет инвестиционной стратегией, международным финансовым аудитом и устойчивым масштабированием активов холдинга.</p>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

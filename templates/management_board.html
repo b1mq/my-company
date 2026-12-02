@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
+{% load company_filters %}
 
-{% block title %}Совет директоров — Компания ТехноСфера{% endblock %}
+{% block title %}Совет директоров — {{ site_meta.brand_name }}{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -12,7 +13,7 @@
 </div>
 
 <div class="page-header">
-    <h1 class="page-title">Совет директоров</h1>
+    <h1 class="page-title">Совет директоров ({{ members|length }})</h1>
     <p class="page-subtitle">Стратегический коллегиальный орган управления и корпоративного контроля</p>
 </div>
 
@@ -24,37 +25,18 @@
 </div>
 
 <div class="grid">
+    {% for person in members %}
     <div class="card">
         <div class="avatar-header">
-            <div class="avatar-circle">ВМ</div>
+            <div class="avatar-circle">{{ person.initials }}</div>
             <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Виктор Морозов</h2>
-                <div class="card-role" style="margin-bottom: 0;">Председатель совета директоров</div>
+                <h2 class="card-title" style="margin-bottom: 0.15rem;">{{ person.full_name }}</h2>
+                <div class="card-role" style="margin-bottom: 0;">{{ person.role }}</div>
             </div>
         </div>
-        <p class="card-text">Эксперт технологических инвестиций, курирующий стратегические партнерства, слияния и выход на рынки стран ЕС.</p>
+        <div class="card-meta">Стаж: {{ person.experience_years|ru_years }} · {{ person.badge }}</div>
+        <p class="card-text">{{ person.bio }}</p>
     </div>
-
-    <div class="card">
-        <div class="avatar-header">
-            <div class="avatar-circle">АР</div>
-            <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Анна Романова</h2>
-                <div class="card-role" style="margin-bottom: 0;">Независимый директор по аудиту</div>
-            </div>
-        </div>
-        <p class="card-text">Специалист международного корпоративного права, возглавляющий комитет по контролю рисков, этике и информационной прозрачности.</p>
-    </div>
-
-    <div class="card">
-        <div class="avatar-header">
-            <div class="avatar-circle">ЛМ</div>
-            <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Лоран Мартен</h2>
-                <div class="card-role" style="margin-bottom: 0;">Член совета директоров</div>
-            </div>
-        </div>
-        <p class="card-text">Представляет европейских институциональных инвесторов, отвечает за развитие долгосрочных облачных инициатив во Франции и Бенилюксе.</p>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

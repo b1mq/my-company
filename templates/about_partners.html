@@ -1,6 +1,10 @@
 {% extends 'base.html' %}
 
-{% block title %}Партнеры — Компания ТехноСфера{% endblock %}
+{% block title %}Партнеры — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{{ block.super }}
+{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -25,22 +29,13 @@
 </div>
 
 <div class="grid">
+    {% for partner in partners %}
     <div class="card">
-        <span class="card-tag">Облачные провайдеры</span>
-        <h2 class="card-title">EuroCloud Systems</h2>
-        <p class="card-text">Совместное развертывание геораспределенных дата-центров уровня Tier III во Франкфурте, Париже и Вене с низкой сетевой задержкой.</p>
+        <span class="card-tag">{{ partner.tag }}</span>
+        <div class="card-meta">Регион: {{ partner.region }}</div>
+        <h2 class="card-title">{{ partner.name }}</h2>
+        <p class="card-text">{{ partner.description }}</p>
     </div>
-
-    <div class="card">
-        <span class="card-tag">Финтех</span>
-        <h2 class="card-title">Alpine Bank Group</h2>
-        <p class="card-text">Долгосрочный партнер в области безопасной цифровой трансформации платежных шлюзов и комплаенс-мониторинга в странах Центральной Европы.</p>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">Образование</span>
-        <h2 class="card-title">Европейский IT-консорциум</h2>
-        <p class="card-text">Совместные научные гранты, разработка открытых стандартов оценки надежности нейросетевых моделей и программы обмена специалистами.</p>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

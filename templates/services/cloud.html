@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static company_filters %}
 
-{% block title %}Облачная инфраструктура — Услуги ТехноСфера{% endblock %}
+{% block title %}{{ service.title }} — Услуги {{ site_meta.brand_name }}{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -9,36 +9,35 @@
     <span>/</span>
     <a href="/services/">Услуги</a>
     <span>/</span>
-    <span>Облачная инфраструктура</span>
+    <span>{{ service.short_tag }}</span>
 </div>
 
 <div class="page-header">
-    <h1 class="page-title">Облачная инфраструктура и DevOps</h1>
-    <p class="page-subtitle">Бесшовная миграция, автоматизация развертывания и надежная эксплуатация в мультиоблачной среде</p>
+    <h1 class="page-title">{{ service.title }}</h1>
+    <p class="page-subtitle">{{ service.summary }}</p>
 </div>
 
 <div class="subnav">
     <a href="/services/" class="subnav-link">Все услуги</a>
-    <a href="/services/cloud/" class="subnav-link active">Облака</a>
-    <a href="/services/development/" class="subnav-link">Разработка</a>
-    <a href="/services/security/" class="subnav-link">Безопасность</a>
-    <a href="/services/ai/" class="subnav-link">ИИ и аналитика</a>
+    {% for srv in all_services %}
+    <a href="{{ srv.url }}" class="subnav-link {% if srv.slug == active_tab %}active{% endif %}">{{ srv.short_tag }}</a>
+    {% endfor %}
 </div>
 
 <div class="card" style="margin-bottom: 2rem;">
     <div class="card-media">
-        <img src="{% static 'images/service-cloud.svg' %}" alt="Облачные решения ТехноСфера" style="height: 240px;">
+        <img src="{% static service.image %}" alt="{{ service.title }}" style="height: 240px;">
     </div>
-    <h2 class="card-title">Надежный фундамент для высоких нагрузок</h2>
-    <p class="card-text">Мы переносим критически важные сервисы в распределенные облака без остановки бизнеса и выстраиваем прозрачный мониторинг ресурсов.</p>
+    <div class="card-meta">Направление: <strong>{{ service.tag|upper }}</strong> · Бюджет: <strong>{{ service.price_from|format_euro }}</strong> · SLA {{ service.sla }}</div>
+    <h2 class="card-title">Что входит в решение ({{ service.features|length }} ключевых модуля)</h2>
+    <p class="card-text">{{ service.description }}</p>
     <ul class="feature-list">
-        <li>Оркестрация контейнеров и автоматическое масштабирование кластеров</li>
-        <li>Инфраструктура как код (IaC) с воспроизводимостью за минуты</li>
-        <li>Георезервирование данных между дата-центрами Франции, Австрии и Германии</li>
-        <li>Круглосуточное дежурство инженеров SRE с реакцией до 5 минут</li>
+        {% for feat in service.features %}
+        <li>{{ feat }}</li>
+        {% endfor %}
     </ul>
     <div class="card-footer">
-        <a href="/contacts/france/" class="btn btn-primary btn-sm">Связаться с облачным центром</a>
+        <a href="{{ service.office_url }}" class="btn btn-primary btn-sm">{{ service.office_label }}</a>
     </div>
 </div>
 {% endblock %}

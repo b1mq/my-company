@@ -1,10 +1,15 @@
 {% extends 'base.html' %}
+{% load company_filters %}
 
-{% block title %}О компании — Компания ТехноСфера{% endblock %}
+{% block title %}О компании — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{{ block.super }}
+{% endblock %}
 
 {% block content %}
 <div class="page-header">
-    <h1 class="page-title">О компании «ТехноСфера»</h1>
+    <h1 class="page-title">О компании «{{ site_meta.brand_name }}»</h1>
     <p class="page-subtitle">Международная технологическая экосистема: история, люди, ценности и партнерская сеть</p>
 </div>
 
@@ -16,38 +21,24 @@
     <a href="/about/partners/" class="subnav-link">Партнеры</a>
 </div>
 
+{% with years_on_market=site_meta.current_year|add:"-2015" offices_total=offices|length %}
 <div class="highlight-box">
     <h2 class="card-title" style="font-size: 1.5rem;">Кто мы сегодня</h2>
-    <p class="card-text" style="font-size: 1.05rem; color: var(--text-secondary);">С момента основания в 2015 году «ТехноСфера» прошла путь от небольшой инженерной студии до аккредитованного международного интегратора с офисами в четырех странах Европы и командой из более чем 350 специалистов.</p>
+    <p class="card-text" style="font-size: 1.05rem; color: var(--text-secondary);">С момента основания в {{ about_meta.founded }} году ({{ years_on_market|ru_years }} назад) «{{ site_meta.brand_name }}» прошла путь от небольшой инженерной студии до аккредитованного международного интегратора с офисами в {{ offices_total }} странах Европы и командой из {{ about_meta.total_staff }}+ специалистов.</p>
     <p class="card-text" style="color: var(--text-secondary);">Мы помогаем финансовым организациям, ритейлу, телекому и промышленным холдингам переходить на современные облачные архитектуры и внедрять безопасные алгоритмы искусственного интеллекта.</p>
 </div>
+{% endwith %}
 
 <div class="grid">
+    {% for item in highlights %}
     <div class="card">
-        <span class="card-tag">2015 — 2026</span>
-        <h3 class="card-title">Одиннадцать лет роста</h3>
-        <p class="card-text">Последовательное расширение географии присутствия и переход от локальных веб-решений к масштабируемым глобальным платформам.</p>
+        <span class="card-tag">{{ item.tag }}</span>
+        <h3 class="card-title">{{ item.title }}</h3>
+        <p class="card-text">{{ item.text }}</p>
         <div class="card-footer">
-            <a href="/about/history/" class="btn btn-outline btn-sm">Хронология развития</a>
+            <a href="{{ item.url }}" class="btn btn-outline btn-sm">{{ item.btn }}</a>
         </div>
     </div>
-
-    <div class="card">
-        <span class="card-tag">Люди</span>
-        <h3 class="card-title">Сильная инженерная школа</h3>
-        <p class="card-text">Четыре профильных департамента: бэкенд, фронтенд и дизайн, информационная безопасность и лаборатория автоматизированного тестирования.</p>
-        <div class="card-footer">
-            <a href="/about/team/" class="btn btn-outline btn-sm">Познакомиться с командой</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <span class="card-tag">Экосистема</span>
-        <h3 class="card-title">Технологические альянсы</h3>
-        <p class="card-text">Долгосрочное сотрудничество с ведущими облачными провайдерами, телеком-операторами и европейскими университетами.</p>
-        <div class="card-footer">
-            <a href="/about/partners/" class="btn btn-outline btn-sm">Наши партнеры</a>
-        </div>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}

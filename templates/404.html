@@ -1,20 +1,26 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}404 — Страница не найдена — ТехноСфера{% endblock %}
+{% block title %}404 — Страница не найдена — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{% endblock %}
 
 {% block content %}
 <div class="error-wrapper">
     <img src="{% static 'images/404-error.svg' %}" alt="Ошибка 404 — страница не найдена" class="error-illustration">
     <h1 class="page-title">Раздел не найден</h1>
     <p class="card-text">Запрошенный адрес не существует или был перемещен в другой раздел.</p>
-    <div class="error-path">{{ requested_path }}</div>
-    <p class="card-text" style="margin-bottom: 1.75rem;">Воспользуйтесь навигацией ниже, чтобы перейти к нужному разделу сайта компании «ТехноСфера».</p>
+    <div class="error-path">{{ requested_path|default:"/" }}</div>
+    <p class="card-text" style="margin-bottom: 1.75rem;">Воспользуйтесь навигацией ниже, чтобы перейти к нужному разделу сайта компании «{{ site_meta.brand_name }}».</p>
     <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-        <a href="/" class="btn btn-primary">На главную</a>
-        <a href="/services/" class="btn btn-outline">Наши услуги</a>
-        <a href="/about/" class="btn btn-outline">О компании</a>
-        <a href="/contacts/" class="btn btn-outline">Контакты</a>
+        {% for link in suggested_links %}
+            {% if link.primary %}
+            <a href="{{ link.url }}" class="btn btn-primary">{{ link.title }}</a>
+            {% else %}
+            <a href="{{ link.url }}" class="btn btn-outline">{{ link.title }}</a>
+            {% endif %}
+        {% endfor %}
     </div>
 </div>
 {% endblock %}

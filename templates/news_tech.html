@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
+{% load company_filters %}
 
-{% block title %}Новости: Технологии — Компания ТехноСфера{% endblock %}
+{% block title %}Новости: Технологии — {{ site_meta.brand_name }}{% endblock %}
 
 {% block content %}
 <div class="breadcrumb">
@@ -12,7 +13,7 @@
 </div>
 
 <div class="page-header">
-    <h1 class="page-title">Технологические новости и разборы</h1>
+    <h1 class="page-title">Технологические новости ({{ articles|length }})</h1>
     <p class="page-subtitle">Инженерные статьи, обновления внутреннего стека и результаты нагрузочных экспериментов</p>
 </div>
 
@@ -24,25 +25,16 @@
 </div>
 
 <div class="grid">
+    {% for article in articles %}
     <article class="card">
-        <span class="card-tag">Архитектура</span>
-        <div class="card-meta">22 ноября 2026</div>
-        <h2 class="card-title">Оптимизация производительности в распределенных микросервисах</h2>
-        <p class="card-text">Подробный разбор перехода на легковесные брокеры сообщений, позволивший удерживать время отклика ниже 15 мс при 100 000 RPS.</p>
+        <span class="card-tag">{{ article.category }}</span>
+        <div class="card-meta">{{ article.date_str }} · {{ article.read_minutes|read_time }}</div>
+        <h2 class="card-title">{{ article.title }}</h2>
+        <p class="card-text">{{ article.summary }}</p>
+        <div class="card-meta">Автор: {{ article.author|default:"Редакция" }}</div>
     </article>
-
-    <article class="card">
-        <span class="card-tag">Платформа</span>
-        <div class="card-meta">10 ноября 2026</div>
-        <h2 class="card-title">Выпуск версии 3.0 корпоративной шины данных</h2>
-        <p class="card-text">Поддержка автоматического гео-шардирования очередей сообщений, сквозного шифрования TLS 1.3 и мгновенной трассировки.</p>
-    </article>
-
-    <article class="card">
-        <span class="card-tag">ИИ и ML</span>
-        <div class="card-meta">29 октября 2026</div>
-        <h2 class="card-title">Локальные модели анализа финансовых аномалий</h2>
-        <p class="card-text">Исследователи «ТехноСферы» уменьшили объем памяти нейросетей в четыре раза без потери точности обнаружения мошенничества.</p>
-    </article>
+    {% empty %}
+    <div class="card"><p class="card-text">В этом разделе пока нет новостей.</p></div>
+    {% endfor %}
 </div>
 {% endblock %}

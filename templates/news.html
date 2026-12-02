@@ -1,12 +1,19 @@
 {% extends 'base.html' %}
+{% load company_filters %}
 
-{% block title %}Новости — Компания ТехноСфера{% endblock %}
+{% block title %}Новости — {{ site_meta.brand_name }}{% endblock %}
+
+{% block company_banner %}
+{{ block.super }}
+{% endblock %}
 
 {% block content %}
+{% with total_news=articles|length %}
 <div class="page-header">
-    <h1 class="page-title">Новости и события компании</h1>
-    <p class="page-subtitle">Актуальные события, технологические достижения, пресс-релизы и отраслевые мероприятия</p>
+    <h1 class="page-title">Новости и события компании ({{ total_news }})</h1>
+    <p class="page-subtitle">Актуальные события, технологические достижения, пресс-релизы и отраслевые мероприятия · Важных публикаций: {{ news_meta.featured_total }}</p>
 </div>
+{% endwith %}
 
 <div class="subnav">
     <a href="/news/" class="subnav-link active">Все новости</a>
@@ -15,45 +22,28 @@
     <a href="/news/releases/" class="subnav-link">Пресс-релизы</a>
 </div>
 
+{% if articles %}
 <div class="grid-2">
+    {% for article in articles %}
     <article class="card">
-        <span class="card-tag">Пресс-релиз</span>
-        <div class="card-meta">01 декабря 2026</div>
-        <h2 class="card-title">Запуск облачной аналитической платформы TechnoCloud 4.0</h2>
-        <p class="card-text">Обновленная платформа анализа больших данных получила модуль предиктивного масштабирования и снижение энергопотребления кластеров на 28%.</p>
+        <div>
+            <span class="card-tag">{{ article.category|upper }}</span>
+            {% if article.is_featured %}
+            <span class="badge-pill">Главное</span>
+            {% endif %}
+        </div>
+        <div class="card-meta">{{ article.date_str }} · {{ article.read_minutes|read_time }} · {{ article.author }}</div>
+        <h2 class="card-title">{{ article.title }}</h2>
+        <p class="card-text">{{ article.summary }}</p>
         <div class="card-footer">
-            <a href="/news/releases/" class="btn btn-outline btn-sm">Все пресс-релизы</a>
+            <a href="{{ article.target_url }}" class="btn btn-outline btn-sm">{{ article.target_label }}</a>
         </div>
     </article>
-
-    <article class="card">
-        <span class="card-tag">Технологии</span>
-        <div class="card-meta">22 ноября 2026</div>
-        <h2 class="card-title">Опыт сокращения задержек API на 42% в распределенных системах</h2>
-        <p class="card-text">Архитекторы киевского и берлинского центров опубликовали технический отчет по переходу на асинхронную маршрутизацию трафика.</p>
-        <div class="card-footer">
-            <a href="/news/tech/" class="btn btn-outline btn-sm">Читать в разделе Технологии</a>
-        </div>
-    </article>
-
-    <article class="card">
-        <span class="card-tag">События</span>
-        <div class="card-meta">14 ноября 2026</div>
-        <h2 class="card-title">ТехноСфера на саммите Cloud & Security в Вене</h2>
-        <p class="card-text">Команда кибербезопасности представила доклад об автоматической защите контейнерных сред от атак нулевого дня.</p>
-        <div class="card-footer">
-            <a href="/news/events/" class="btn btn-outline btn-sm">Смотреть календарь событий</a>
-        </div>
-    </article>
-
-    <article class="card">
-        <span class="card-tag">Награды</span>
-        <div class="card-meta">03 ноября 2026</div>
-        <h2 class="card-title">Победа в европейской премии «Инновационный IT-прорыв года»</h2>
-        <p class="card-text">Платформа автоматизации банковского комплаенса получила высшую оценку жюри за надежность и скорость интеграции.</p>
-        <div class="card-footer">
-            <a href="/services/security/" class="btn btn-outline btn-sm">Узнать о решениях</a>
-        </div>
-    </article>
+    {% endfor %}
 </div>
+{% else %}
+<div class="card">
+    <p class="card-text">На данный момент публикаций нет.</p>
+</div>
+{% endif %}
 {% endblock %}
