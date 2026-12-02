@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Партнеры — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/about/">О компании</a>
+    <span>/</span>
+    <span>Партнеры</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Технологические и деловые партнеры</h1>
+    <p class="page-subtitle">Синергия с ведущими поставщиками инфраструктуры, телекома и научных институтов</p>
+</div>
+
+<div class="subnav">
+    <a href="/about/" class="subnav-link">Обзор</a>
+    <a href="/about/history/" class="subnav-link">История компании</a>
+    <a href="/about/team/" class="subnav-link">Команда</a>
+    <a href="/about/mission/" class="subnav-link">Миссия и ценности</a>
+    <a href="/about/partners/" class="subnav-link active">Партнеры</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="card-tag">Облачные провайдеры</span>
+        <h2 class="card-title">EuroCloud Systems</h2>
+        <p class="card-text">Совместное развертывание геораспределенных дата-центров уровня Tier III во Франкфурте, Париже и Вене с низкой сетевой задержкой.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Финтех</span>
+        <h2 class="card-title">Alpine Bank Group</h2>
+        <p class="card-text">Долгосрочный партнер в области безопасной цифровой трансформации платежных шлюзов и комплаенс-мониторинга в странах Центральной Европы.</p>
+    </div>
+
+    <div class="card">
+        <span class="card-tag">Образование</span>
+        <h2 class="card-title">Европейский IT-консорциум</h2>
+        <p class="card-text">Совместные научные гранты, разработка открытых стандартов оценки надежности нейросетевых моделей и программы обмена специалистами.</p>
+    </div>
+</div>
+{% endblock %}

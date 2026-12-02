@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Контакты — Компания ТехноСфера{% endblock %}
 
 {% block content %}
 <div class="page-header">
     <h1 class="page-title">Контактная информация</h1>
-    <p class="page-subtitle">Свяжитесь с нами или выберите международное представительство</p>
+    <p class="page-subtitle">Центральная служба поддержки и наши региональные представительства в Европе</p>
 </div>
 
 <div class="subnav">
@@ -13,31 +14,81 @@
     <a href="/contacts/france/" class="subnav-link">Франция</a>
     <a href="/contacts/ukraine/" class="subnav-link">Украина</a>
     <a href="/contacts/austria/" class="subnav-link">Австрия</a>
+    <a href="/contacts/germany/" class="subnav-link">Германия</a>
 </div>
 
-<div class="grid">
+<div class="grid" style="margin-bottom: 2.5rem;">
     <div class="card">
-        <span class="card-tag">Офис</span>
-        <h2 class="card-title">Главный офис</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">г. Москва, Пресненская набережная, д. 12</p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Башня «Федерация Восток», этаж 38</p>
-        <p class="card-text" style="color: var(--primary); font-weight: 600;">Пн — Пт: с 9:00 до 19:00</p>
+        <span class="card-tag">Штаб-квартира</span>
+        <h2 class="card-title">Центральный офис</h2>
+        <p class="card-text">Пресненская набережная, д. 12, Башня «Федерация Восток», этаж 38</p>
+        <p class="card-role">Пн — Пт: с 9:00 до 19:00</p>
     </div>
 
     <div class="card">
         <span class="card-tag">Связь</span>
         <h2 class="card-title">Телефон и почта</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Единый номер: <strong>+7 (495) 700-00-24</strong></p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Для общих вопросов: <strong>info@technosfera.example</strong></p>
-        <p class="card-text">Пресс-служба: <strong>press@technosfera.example</strong></p>
+        <p class="card-text">Единый номер: <strong>+7 (495) 700-00-24</strong><br>Общие вопросы: <strong>info@technosfera.example</strong><br>Пресс-служба: <strong>press@technosfera.example</strong></p>
     </div>
 
     <div class="card">
-        <span class="card-tag">Поддержка</span>
-        <h2 class="card-title">Служба поддержки клиентов</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Круглосуточный мониторинг сервисов и техническая помощь для действующих корпоративных клиентов.</p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Горячая линия: <strong>8 (800) 555-35-35</strong></p>
-        <p class="card-text">Дежурный инженер: <strong>support@technosfera.example</strong></p>
+        <span class="card-tag">Поддержка 24/7</span>
+        <h2 class="card-title">Клиентский сервис</h2>
+        <p class="card-text">Круглосуточный мониторинг облачных сред и техническая помощь корпоративным клиентам.<br>Линия: <strong>8 (800) 555-35-35</strong><br>Почта: <strong>support@technosfera.example</strong></p>
+    </div>
+</div>
+
+<div class="page-header">
+    <h2 class="page-title" style="font-size: 1.65rem;">Европейские филиалы</h2>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/office-paris.svg' %}" alt="Филиал во Франции">
+        </div>
+        <span class="card-tag">Франция</span>
+        <h3 class="card-title">Париж · La Défense</h3>
+        <p class="card-text">15 Place Vendôme / Tour Ariane, Paris · +33 (1) 40-50-60-70</p>
+        <div class="card-footer">
+            <a href="/contacts/france/" class="btn btn-primary btn-sm">Открыть страницу офиса</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/office-kyiv.svg' %}" alt="Филиал в Украине">
+        </div>
+        <span class="card-tag">Украина</span>
+        <h3 class="card-title">Киев · Gulliver</h3>
+        <p class="card-text">Спортивная площадь, д. 1А, Киев · +380 (44) 390-00-55</p>
+        <div class="card-footer">
+            <a href="/contacts/ukraine/" class="btn btn-primary btn-sm">Открыть страницу офиса</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/office-vienna.svg' %}" alt="Филиал в Австрии">
+        </div>
+        <span class="card-tag">Австрия</span>
+        <h3 class="card-title">Вена · Palais Corso</h3>
+        <p class="card-text">Kärntner Ring 5-7, 1010 Wien · +43 (1) 512-34-56</p>
+        <div class="card-footer">
+            <a href="/contacts/austria/" class="btn btn-primary btn-sm">Открыть страницу офиса</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/office-berlin.svg' %}" alt="Филиал в Германии">
+        </div>
+        <span class="card-tag">Германия</span>
+        <h3 class="card-title">Берлин · Potsdamer Platz</h3>
+        <p class="card-text">Potsdamer Platz 10, 10785 Berlin · +49 (30) 200-45-90</p>
+        <div class="card-footer">
+            <a href="/contacts/germany/" class="btn btn-primary btn-sm">Открыть страницу офиса</a>
+        </div>
     </div>
 </div>
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Контакты: Украина — Компания ТехноСфера{% endblock %}
 
@@ -21,30 +22,36 @@
     <a href="/contacts/france/" class="subnav-link">Франция</a>
     <a href="/contacts/ukraine/" class="subnav-link active">Украина</a>
     <a href="/contacts/austria/" class="subnav-link">Австрия</a>
+    <a href="/contacts/germany/" class="subnav-link">Германия</a>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-media">
+        <img src="{% static 'images/office-kyiv.svg' %}" alt="Киевский офис ТехноСфера" style="height: 260px;">
+    </div>
+    <h2 class="card-title">Киевский инженерный хаб</h2>
+    <p class="card-text">Крупнейший центр разработки компании, где работают команды бэкенда, фронтенда, нагрузочного тестирования и исследовательская лаборатория.</p>
 </div>
 
 <div class="grid">
     <div class="card">
-        <span class="card-tag">Офис</span>
-        <h2 class="card-title">Киевский офис</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">г. Киев, Спортивная площадь, д. 1А</p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Бизнес-центр Gulliver, Башня А, 24 этаж</p>
-        <p class="card-text" style="color: var(--primary); font-weight: 600;">Пн — Пт: с 9:00 до 18:30 (EET)</p>
+        <span class="card-tag">Адрес</span>
+        <h3 class="card-title">Киевский офис</h3>
+        <p class="card-text">г. Киев, Спортивная площадь, д. 1А<br>Бизнес-центр Gulliver, Башня А, 24 этаж</p>
+        <p class="card-role">Пн — Пт: с 9:00 до 18:30 (EET)</p>
     </div>
 
     <div class="card">
         <span class="card-tag">Связь</span>
-        <h2 class="card-title">Прямые контакты</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Телефон офиса: <strong>+380 (44) 390-00-55</strong></p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Почта: <strong>ukraine@technosfera.example</strong></p>
-        <p class="card-text">Инженерный хаб: <strong>dev-kyiv@technosfera.example</strong></p>
+        <h3 class="card-title">Прямые контакты</h3>
+        <p class="card-text">Телефон: <strong>+380 (44) 390-00-55</strong><br>Почта: <strong>ukraine@technosfera.example</strong><br>Рекрутинг: <strong>hr-kyiv@technosfera.example</strong></p>
     </div>
 
     <div class="card">
         <span class="card-tag">Руководитель</span>
-        <h2 class="card-title">Тарас Шевченко</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Руководитель центра разработки в Украине</p>
-        <p class="card-text">Курирует архитектуру высоконагруженных распределенных сервисов и найм технических специалистов.</p>
+        <h3 class="card-title">Тарас Шевченко</h3>
+        <p class="card-role">Руководитель центра разработки</p>
+        <p class="card-text">Координирует разработку высоконагруженных платформ, менторские программы и техническое развитие команд.</p>
     </div>
 </div>
 {% endblock %}

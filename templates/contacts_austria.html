@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Контакты: Австрия — Компания ТехноСфера{% endblock %}
 
@@ -21,29 +22,35 @@
     <a href="/contacts/france/" class="subnav-link">Франция</a>
     <a href="/contacts/ukraine/" class="subnav-link">Украина</a>
     <a href="/contacts/austria/" class="subnav-link active">Австрия</a>
+    <a href="/contacts/germany/" class="subnav-link">Германия</a>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-media">
+        <img src="{% static 'images/office-vienna.svg' %}" alt="Венский офис ТехноСфера" style="height: 260px;">
+    </div>
+    <h2 class="card-title">Венский центр финтех-консалтинга</h2>
+    <p class="card-text">Отвечает за внедрение банковских решений, аудит соответствия директивам DORA и поддержку корпоративных клиентов в Австрии и Швейцарии.</p>
 </div>
 
 <div class="grid">
     <div class="card">
-        <span class="card-tag">Офис</span>
-        <h2 class="card-title">Венский офис</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Kärntner Ring 5-7, 1010 Wien, Österreich</p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Комплекс Palais Corso, 4 этаж</p>
-        <p class="card-text" style="color: var(--primary); font-weight: 600;">Пн — Пт: с 9:00 до 18:00 (CET)</p>
+        <span class="card-tag">Адрес</span>
+        <h3 class="card-title">Венский офис</h3>
+        <p class="card-text">Kärntner Ring 5-7, 1010 Wien, Österreich<br>Комплекс Palais Corso, 4 этаж</p>
+        <p class="card-role">Пн — Пт: с 9:00 до 18:00 (CET)</p>
     </div>
 
     <div class="card">
         <span class="card-tag">Связь</span>
-        <h2 class="card-title">Прямые контакты</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Телефон офиса: <strong>+43 (1) 512-34-56</strong></p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Почта: <strong>austria@technosfera.example</strong></p>
-        <p class="card-text">Финтех-департамент: <strong>fintech-wien@technosfera.example</strong></p>
+        <h3 class="card-title">Прямые контакты</h3>
+        <p class="card-text">Телефон: <strong>+43 (1) 512-34-56</strong><br>Почта: <strong>austria@technosfera.example</strong><br>Финтех: <strong>fintech-wien@technosfera.example</strong></p>
     </div>
 
     <div class="card">
         <span class="card-tag">Руководитель</span>
-        <h2 class="card-title">Стефан Майер</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Управляющий директор филиала в Австрии</p>
+        <h3 class="card-title">Стефан Майер</h3>
+        <p class="card-role">Управляющий директор в Австрии</p>
         <p class="card-text">Специализируется на финансовом комплаенсе, интеграции банковских API и корпоративном обслуживании в регионе DACH.</p>
     </div>
 </div>

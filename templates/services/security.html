@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Кибербезопасность — Услуги ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/services/">Услуги</a>
+    <span>/</span>
+    <span>Кибербезопасность</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Информационная безопасность и аудит</h1>
+    <p class="page-subtitle">Защита корпоративной инфраструктуры, приложений и персональных данных клиентов</p>
+</div>
+
+<div class="subnav">
+    <a href="/services/" class="subnav-link">Все услуги</a>
+    <a href="/services/cloud/" class="subnav-link">Облака</a>
+    <a href="/services/development/" class="subnav-link">Разработка</a>
+    <a href="/services/security/" class="subnav-link active">Безопасность</a>
+    <a href="/services/ai/" class="subnav-link">ИИ и аналитика</a>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-media">
+        <img src="{% static 'images/service-security.svg' %}" alt="Кибербезопасность" style="height: 240px;">
+    </div>
+    <h2 class="card-title">Проактивная оборона цифровых активов</h2>
+    <p class="card-text">Наша команда сертифицированных аудиторов выявляет уязвимости до того, как ими смогут воспользоваться злоумышленники.</p>
+    <ul class="feature-list">
+        <li>Тестирование на проникновение (Pentest) веб-сервисов и мобильных API</li>
+        <li>Внедрение практик безопасной разработки (DevSecOps) в CI/CD</li>
+        <li>Круглосуточный центр мониторинга угроз (SOC 24/7)</li>
+        <li>Подготовка инфраструктуры к сертификации ISO/IEC 27001 и GDPR</li>
+    </ul>
+    <div class="card-footer">
+        <a href="/contacts/austria/" class="btn btn-primary btn-sm">Консультация по безопасности</a>
+    </div>
+</div>
+{% endblock %}

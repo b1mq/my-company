@@ -1,67 +1,138 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Главная — Компания ТехноСфера{% endblock %}
 
 {% block content %}
 <section class="hero-banner">
-    <h1>Цифровые решения нового поколения для вашего бизнеса</h1>
-    <p>Мы разрабатываем масштабируемые IT-системы, оптимизируем корпоративные процессы и создаем продукты, меняющие индустрию.</p>
-    <div class="hero-actions">
-        <a href="/about/" class="btn btn-primary">Узнать о компании</a>
-        <a href="/contacts/" class="btn btn-secondary">Связаться с нами</a>
+    <div>
+        <span class="hero-badge">Технологический лидер 2026</span>
+        <h1>Цифровые решения нового поколения для вашего бизнеса</h1>
+        <p>Мы проектируем высоконагруженные IT-системы, строим отказоустойчивые облачные платформы и внедряем интеллектуальную аналитику для компаний по всей Европе.</p>
+        <div class="hero-actions">
+            <a href="/services/" class="btn btn-primary">Смотреть услуги</a>
+            <a href="/about/" class="btn btn-secondary">О компании</a>
+            <a href="/contacts/" class="btn btn-secondary">Контакты офисов</a>
+        </div>
+    </div>
+    <div class="hero-media">
+        <img src="{% static 'images/hero-tech.svg' %}" alt="Цифровая платформа ТехноСфера">
     </div>
 </section>
 
-<div class="page-header">
-    <h2 class="page-title">Международные представительства</h2>
-    <p class="page-subtitle">Наши региональные офисы и инженерные хабы</p>
-</div>
-
-<div class="grid" style="margin-bottom: 3rem;">
-    <div class="card">
-        <span class="card-tag">Франция</span>
-        <h3 class="card-title">Парижский филиал</h3>
-        <p class="card-text" style="margin-bottom: 1rem;">Европейский хаб по работе с партнерами и продвижению облачных продуктов.</p>
-        <a href="/contacts/france/" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Контакты офиса</a>
+<div class="stats-bar">
+    <div class="stat-box">
+        <div class="stat-value">520+</div>
+        <div class="stat-label">Реализованных проектов</div>
     </div>
-
-    <div class="card">
-        <span class="card-tag">Украина</span>
-        <h3 class="card-title">Киевский инженерный центр</h3>
-        <p class="card-text" style="margin-bottom: 1rem;">Ключевой центр архитектурных исследований и промышленной разработки.</p>
-        <a href="/contacts/ukraine/" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Контакты офиса</a>
+    <div class="stat-box">
+        <div class="stat-value">99.98%</div>
+        <div class="stat-label">Доступность облаков (SLA)</div>
     </div>
-
-    <div class="card">
-        <span class="card-tag">Австрия</span>
-        <h3 class="card-title">Венский офис консалтинга</h3>
-        <p class="card-text" style="margin-bottom: 1rem;">Анализ финансовых технологий, комплаенс и интеграция банковских API.</p>
-        <a href="/contacts/austria/" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Контакты офиса</a>
+    <div class="stat-box">
+        <div class="stat-value">4 страны</div>
+        <div class="stat-label">Европейские представительства</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value">11 лет</div>
+        <div class="stat-label">Инженерного опыта на рынке</div>
     </div>
 </div>
 
 <div class="page-header">
-    <h2 class="page-title">Ключевые направления деятельности</h2>
-    <p class="page-subtitle">Комплексный подход к решению бизнес-задач современными технологиями</p>
+    <h2 class="page-title">Ключевые направления и услуги</h2>
+    <p class="page-subtitle">Полный цикл создания цифровых продуктов от архитектуры до круглосуточной поддержки</p>
 </div>
 
 <div class="grid">
     <div class="card">
-        <span class="card-tag">Разработка</span>
-        <h3 class="card-title">Корпоративные платформы</h3>
-        <p class="card-text">Проектирование и внедрение высоконагруженных веб-сервисов, микросервисных архитектур и надежных внутренних систем автоматизации.</p>
-    </div>
-
-    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/service-cloud.svg' %}" alt="Облачная инфраструктура">
+        </div>
         <span class="card-tag">Облака</span>
         <h3 class="card-title">Облачная инфраструктура</h3>
-        <p class="card-text">Миграция, мониторинг и поддержка отказоустойчивых облачных сред с гарантией непрерывной доступности 99.9%.</p>
+        <p class="card-text">Миграция сервисов, настройка Kubernetes-кластеров и автоматизация масштабирования под пиковые нагрузки.</p>
+        <div class="card-footer">
+            <a href="/services/cloud/" class="btn btn-outline btn-sm">Подробнее об облаках</a>
+        </div>
     </div>
 
     <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/service-dev.svg' %}" alt="Заказная разработка">
+        </div>
+        <span class="card-tag">Разработка</span>
+        <h3 class="card-title">Корпоративные платформы</h3>
+        <p class="card-text">Проектирование веб-порталов, микросервисных систем и надежных API для автоматизации бизнес-процессов.</p>
+        <div class="card-footer">
+            <a href="/services/development/" class="btn btn-outline btn-sm">Изучить стек</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/service-security.svg' %}" alt="Кибербезопасность">
+        </div>
         <span class="card-tag">Безопасность</span>
-        <h3 class="card-title">Информационная безопасность</h3>
-        <p class="card-text">Аудит безопасности, защита данных пользователей и построение безопасных контуров в соответствии с мировыми стандартами.</p>
+        <h3 class="card-title">Кибербезопасность</h3>
+        <p class="card-text">Комплексный аудит защищенности, защита персональных данных, SOC-мониторинг и тестирование на проникновение.</p>
+        <div class="card-footer">
+            <a href="/services/security/" class="btn btn-outline btn-sm">Меры защиты</a>
+        </div>
     </div>
 </div>
+
+<div class="page-header section-spacer">
+    <h2 class="page-title">Международные представительства</h2>
+    <p class="page-subtitle">Наши региональные офисы и инженерные центры в Европе</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/office-paris.svg' %}" alt="Офис во Франции">
+        </div>
+        <span class="card-tag">Франция</span>
+        <h3 class="card-title">Парижский филиал</h3>
+        <p class="card-text">Работа с ключевыми партнерами Западной Европы и координация облачных внедрений.</p>
+        <div class="card-footer">
+            <a href="/contacts/france/" class="btn btn-primary btn-sm">Контакты Парижа</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/office-kyiv.svg' %}" alt="Офис в Украине">
+        </div>
+        <span class="card-tag">Украина</span>
+        <h3 class="card-title">Киевский инженерный хаб</h3>
+        <p class="card-text">Главный центр R&D, системной архитектуры и разработки программного обеспечения.</p>
+        <div class="card-footer">
+            <a href="/contacts/ukraine/" class="btn btn-primary btn-sm">Контакты Киева</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-media">
+            <img src="{% static 'images/office-vienna.svg' %}" alt="Офис в Австрии">
+        </div>
+        <span class="card-tag">Австрия</span>
+        <h3 class="card-title">Венский офис консалтинга</h3>
+        <p class="card-text">Финансовые технологии, аудит комплаенса и интеграция банковских систем в регионе DACH.</p>
+        <div class="card-footer">
+            <a href="/contacts/austria/" class="btn btn-primary btn-sm">Контакты Вены</a>
+        </div>
+    </div>
+</div>
+
+<section class="cta-banner">
+    <div>
+        <h2>Готовы обсудить ваш технологический проект?</h2>
+        <p>Свяжитесь с ближайшим офисом компании «ТехноСфера» или ознакомьтесь с полным каталогом наших инженерных решений.</p>
+    </div>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/contacts/" class="btn btn-primary">Выбрать офис</a>
+        <a href="/news/" class="btn btn-secondary">Читать новости</a>
+    </div>
+</section>
 {% endblock %}

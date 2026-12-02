@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Контакты: Франция — Компания ТехноСфера{% endblock %}
 
@@ -21,30 +22,36 @@
     <a href="/contacts/france/" class="subnav-link active">Франция</a>
     <a href="/contacts/ukraine/" class="subnav-link">Украина</a>
     <a href="/contacts/austria/" class="subnav-link">Австрия</a>
+    <a href="/contacts/germany/" class="subnav-link">Германия</a>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-media">
+        <img src="{% static 'images/office-paris.svg' %}" alt="Парижский офис ТехноСфера" style="height: 260px;">
+    </div>
+    <h2 class="card-title">Парижский филиал «ТехноСферы»</h2>
+    <p class="card-text">Офис объединяет менеджеров ключевых клиентов, архитекторов облачных миграций и юристов по европейским стандартам обработки данных (GDPR).</p>
 </div>
 
 <div class="grid">
     <div class="card">
-        <span class="card-tag">Офис</span>
-        <h2 class="card-title">Парижский филиал</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">15 Place Vendôme, 75001 Paris, France</p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Деловой квартал La Défense, Tour Ariane</p>
-        <p class="card-text" style="color: var(--primary); font-weight: 600;">Пн — Пт: с 9:00 до 18:00 (CET)</p>
+        <span class="card-tag">Адрес</span>
+        <h3 class="card-title">Расположение</h3>
+        <p class="card-text">15 Place Vendôme, 75001 Paris, France<br>Деловой квартал La Défense, Tour Ariane</p>
+        <p class="card-role">Пн — Пт: с 9:00 до 18:00 (CET)</p>
     </div>
 
     <div class="card">
         <span class="card-tag">Связь</span>
-        <h2 class="card-title">Прямые контакты</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Телефон офиса: <strong>+33 (1) 40-50-60-70</strong></p>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Почта: <strong>france@technosfera.example</strong></p>
-        <p class="card-text">Поддержка в ЕС: <strong>eu-support@technosfera.example</strong></p>
+        <h3 class="card-title">Прямые контакты</h3>
+        <p class="card-text">Телефон: <strong>+33 (1) 40-50-60-70</strong><br>Почта: <strong>france@technosfera.example</strong><br>ЕС-поддержка: <strong>eu-support@technosfera.example</strong></p>
     </div>
 
     <div class="card">
         <span class="card-tag">Руководитель</span>
-        <h2 class="card-title">Жан-Люк Дюбуа</h2>
-        <p class="card-text" style="margin-bottom: 0.5rem;">Директор европейского направления</p>
-        <p class="card-text">Отвечает за развитие партнерских соглашений, внедрение облачных решений и координацию проектов во Франции.</p>
+        <h3 class="card-title">Жан-Люк Дюбуа</h3>
+        <p class="card-role">Директор европейского направления</p>
+        <p class="card-text">Курирует развитие партнерских соглашений и внедрение мультиоблачных решений во Франции и странах Бенилюкса.</p>
     </div>
 </div>
 {% endblock %}

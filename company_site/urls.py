@@ -1,47 +1,18 @@
-from django.urls import path
-from . import views
+from django.urls import path, include, re_path
+from django.shortcuts import redirect
+from core import views as core_views
+
+handler404 = 'core.views.page_not_found'
+
+
+def redirect_to_services(request):
+    return redirect('services:index')
+
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('news/', views.news, name='news'),
-    path('news/tech/', views.news_tech, name='news-tech'),
-    path('news/events/', views.news_events, name='news-events'),
-    path('news/tech', views.news_tech, name='news-tech-noslash'),
-    path('news/events', views.news_events, name='news-events-noslash'),
-    path('management/', views.management, name='management'),
-    path('management/board/', views.management_board, name='management-board'),
-    path('management/executives/', views.management_executives, name='management-executives'),
-    path('management/board', views.management_board, name='management-board-noslash'),
-    path('management/executives', views.management_executives, name='management-executives-noslash'),
-    path('about/', views.about, name='about'),
-    path('about/history/', views.about_history, name='about-history'),
-    path('about/team/', views.about_team, name='about-team'),
-    path('about/mission/', views.about_mission, name='about-mission'),
-    path('about/history', views.about_history, name='about-history-noslash'),
-    path('about/team', views.about_team, name='about-team-noslash'),
-    path('about/mission', views.about_mission, name='about-mission-noslash'),
-    path('contacts/', views.contacts, name='contacts'),
-    path('contact/', views.contacts, name='contact-alt'),
-    path('contacts/france/', views.contacts_france, name='contacts-france'),
-    path('contacts/ukraine/', views.contacts_ukraine, name='contacts-ukraine'),
-    path('contacts/austria/', views.contacts_austria, name='contacts-austria'),
-    path('contacts/france', views.contacts_france, name='contacts-france-noslash'),
-    path('contacts/ukraine', views.contacts_ukraine, name='contacts-ukraine-noslash'),
-    path('contacts/austria', views.contacts_austria, name='contacts-austria-noslash'),
-    path('contact/france/', views.contacts_france, name='contact-france'),
-    path('contact/ukraine/', views.contacts_ukraine, name='contact-ukraine'),
-    path('contact/austria/', views.contacts_austria, name='contact-austria'),
-    path('contact/france', views.contacts_france, name='contact-france-noslash'),
-    path('contact/ukraine', views.contacts_ukraine, name='contact-ukraine-noslash'),
-    path('contact/austria', views.contacts_austria, name='contact-austria-noslash'),
-    path('news/<path:_>/', views.news, name='news-catchall'),
-    path('management/<path:_>/', views.management, name='mgmt-catchall'),
-    path('about/<path:_>/', views.about, name='about-catchall'),
-    path('contacts/<path:_>/', views.contacts, name='contacts-catchall'),
-    path('contact/<path:_>/', views.contacts, name='contact-alt-catchall'),
-    path('news/<path:_>', views.news, name='news-catchall-noslash'),
-    path('management/<path:_>', views.management, name='mgmt-catchall-noslash'),
-    path('about/<path:_>', views.about, name='about-catchall-noslash'),
-    path('contacts/<path:_>', views.contacts, name='contacts-catchall-noslash'),
-    path('contact/<path:_>', views.contacts, name='contact-alt-catchall-noslash'),
+    path('', include('core.urls')),
+    path('services/', include('services.urls')),
+    path('products/', redirect_to_services, name='products-redirect'),
+    path('products', redirect_to_services, name='products-redirect-noslash'),
+    re_path(r'^(?!static/).*$', core_views.page_not_found, name='not-found'),
 ]

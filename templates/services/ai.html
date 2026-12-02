@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Искусственный интеллект — Услуги ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/services/">Услуги</a>
+    <span>/</span>
+    <span>ИИ и аналитика</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Искусственный интеллект и анализ данных</h1>
+    <p class="page-subtitle">Интеллектуальная автоматизация, прогнозирование спроса и обработка больших данных</p>
+</div>
+
+<div class="subnav">
+    <a href="/services/" class="subnav-link">Все услуги</a>
+    <a href="/services/cloud/" class="subnav-link">Облака</a>
+    <a href="/services/development/" class="subnav-link">Разработка</a>
+    <a href="/services/security/" class="subnav-link">Безопасность</a>
+    <a href="/services/ai/" class="subnav-link active">ИИ и аналитика</a>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-media">
+        <img src="{% static 'images/service-ai.svg' %}" alt="ИИ и машинное обучение" style="height: 240px;">
+    </div>
+    <h2 class="card-title">Данные, работающие на прибыль компании</h2>
+    <p class="card-text">Мы строим единые хранилища данных и обучаем специализированные модели машинного обучения в закрытом контуре заказчика.</p>
+    <ul class="feature-list">
+        <li>Системы прогнозирования спроса и оптимизации логистики</li>
+        <li>Компьютерное зрение для контроля качества на производстве</li>
+        <li>Интеллектуальный поиск по корпоративным базам знаний</li>
+        <li>Выявление финансовых аномалий и скоринг в режиме реального времени</li>
+    </ul>
+    <div class="card-footer">
+        <a href="/contacts/germany/" class="btn btn-primary btn-sm">Связаться с ИИ-лабораторией</a>
+    </div>
+</div>
+{% endblock %}

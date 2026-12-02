@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Новости: Пресс-релизы — Компания ТехноСфера{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Главная</a>
+    <span>/</span>
+    <a href="/news/">Новости</a>
+    <span>/</span>
+    <span>Пресс-релизы</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">Официальные пресс-релизы</h1>
+    <p class="page-subtitle">Ключевые корпоративные объявления, партнерства и финансовые результаты</p>
+</div>
+
+<div class="subnav">
+    <a href="/news/" class="subnav-link">Все новости</a>
+    <a href="/news/tech/" class="subnav-link">Технологии</a>
+    <a href="/news/events/" class="subnav-link">События</a>
+    <a href="/news/releases/" class="subnav-link active">Пресс-релизы</a>
+</div>
+
+<div class="grid">
+    <article class="card">
+        <span class="card-tag">Продукт</span>
+        <div class="card-meta">01 декабря 2026</div>
+        <h2 class="card-title">Релиз облачной платформы TechnoCloud 4.0</h2>
+        <p class="card-text">Новая версия платформы доступна для всех корпоративных клиентов в дата-центрах Франции, Германии и Австрии.</p>
+    </article>
+
+    <article class="card">
+        <span class="card-tag">Экспансия</span>
+        <div class="card-meta">19 октября 2026</div>
+        <h2 class="card-title">Открытие представительства в Берлине</h2>
+        <p class="card-text">Новый офис усиливает присутствие компании в Германии и расширяет команду консалтинга по промышленной автоматизации.</p>
+    </article>
+
+    <article class="card">
+        <span class="card-tag">Партнерство</span>
+        <div class="card-meta">05 октября 2026</div>
+        <h2 class="card-title">Стратегический союз с EuroCloud Systems</h2>
+        <p class="card-text">Подписано соглашение о совместном развитии высокоскоростных каналов резервного копирования между европейскими регионами.</p>
+    </article>
+</div>
+{% endblock %}
